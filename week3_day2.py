@@ -1,4 +1,73 @@
 """
+
+
+# class Student:
+   
+#     college_name:str = "VIT"
+   
+#     def __init__(self, name):
+#         self.name =  name  
+       
+#     def add_marks(self, marks):
+#         self.marks = marks
+   
+#     def display(self):
+#         print(f"Hello {self.name}. Your marks is : {self.marks}")
+       
+# student1 = Student("Gaurav")
+# student1.add_marks(50)
+# student1.display()
+ 
+# print(student1.college_name)
+ 
+# student2 = Student("Vishal")
+ 
+# print(Student.college_name)
+ 
+# name, department, salary
+ 
+# class Employee{
+   
+#     //instance variables
+#     private String name;
+#     private String department;
+#     private float salary;
+   
+#     public static String collegeName;
+   
+#     public Employee(){
+       
+#     }
+   
+#     public Employee(String name, String department, float salary){
+#         this.name = name;
+#         this.department = department;
+#         this.salary = salary;
+#     }
+   
+#     public displayStudent(){
+#         System.out.println("student name is : ", this.name)
+#     }
+# }
+ 
+# class Student:
+ 
+#     def __init__(self, name, department, salary):
+#         self.name = name
+#         self.department = department
+#         self.salary = salary
+   
+#     def display_student(self):
+#         print(self.name)
+#         print(self.department)
+#         print(self.salary)
+       
+       
+       
+# student = Student()
+# student.display_student()
+
+
 class is blueprint with objects and their properties
 """
 # class Student:
