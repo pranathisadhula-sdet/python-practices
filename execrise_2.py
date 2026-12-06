@@ -458,6 +458,47 @@ fourth module → search
 ! Exercises 17 and 25 use this same results list. Keep it in a file you can copy from
 """
 
+# results = [
+# {"id": "TC01", "module": "login", "status": "pass", "time": 1.4},
+# {"id": "TC02", "module": "login", "status": "fail", "time": 2.6},
+# {"id": "TC03", "module": "search", "status": "fail", "time": 0.9},
+# {"id": "TC04", "module": "search", "status": "pass", "time": 3.1},
+# {"id": "TC05", "module": "checkout", "status": "skip", "time": 0.0},
+# {"id": "TC06", "module": "checkout", "status": "pass", "time": 2.2},
+# ]
+
+# each_line = [list(each_test_result.values()) for i, each_test_result in enumerate(results)]  
+# print(each_line)
+# total_time = 0
+
+# for i, el in enumerate(each_line):
+#     for j, el_i in enumerate(el):
+#         print(el_i, end=" ")
+#         if type(el_i) == float:
+#             total_time += el_i
+#     print()
+   
+# print(total_time)  
+# failed = [each_test["id"] for each_test in results  if each_test["status"] == "fail"]  
+# print(failed)  
+# print()    
+    
+        
+"""
+17
+E X E R C I S E 1 7 · P A R T 4 · N E S T E D D A T A
+Group tests by module
+nested data dictionaries
+Using the results list from exercise 16, build a dictionary that maps each module to a list of its test IDs.
+Print the dictionary and the number of tests in each module. Then print the last test ID of the search module
+with a single expression.
+E X P E C T
+grouped → {'login': ['TC01', 'TC02'], 'search': ['TC03', 'TC04'], 'checkout': ['TC05',
+'TC06']}
+counts → login 2, search 2, checkout 2
+last search test → TC04
+HINT setdefault(key, []) returns the list stored under key , and creates an empty one first if the key is missing.
+""" 
 results = [
 {"id": "TC01", "module": "login", "status": "pass", "time": 1.4},
 {"id": "TC02", "module": "login", "status": "fail", "time": 2.6},
@@ -466,31 +507,29 @@ results = [
 {"id": "TC05", "module": "checkout", "status": "skip", "time": 0.0},
 {"id": "TC06", "module": "checkout", "status": "pass", "time": 2.2},
 ]
-# ##enumerates in nested loops#####
-# for student_i, stud in enumerate(students, start=1):
-#     for mark_i, mark in enumerate(marks, start=1):
-#         print(student_i, stud, mark_i, mark)
-# for i, each_test_result in enumerate(results):
-#     print(each_test_result.values())
-each_line = [list(each_test_result.values()) for i, each_test_result in enumerate(results)]  
-total_time = 0
-failed = []
-for i, el in enumerate(each_line):
-    for j, el_i in enumerate(el):
-        print(el_i, end=" ")
-        if type(el_i) == float:
-            total_time += el_i
-    print()
-    try:
-        el.index("fail")
-        failed.append(el[0])
-    except ValueError:
-        print()    
-print(total_time)  
-print(failed)  
+# res_dict1 = {}
+# for module in set(result['module'] for result in results):
+#         for result in results:
+#             if result['module'] == module:
+#                 res_dict1.setdefault(module, []).append(result['id'])
     
+                
         
-    
+# print(res_dict1)      
+res_dict2 = {}
+module_set =  {result['module'] for result in results}
+print(module_set)
+for each_module in module_set:
+    for each_res in results:
+        each_res['module'] == each_module:
+            res_dict2.update(module : each_res['id'])
+            
+
+# res_dict = {module : [result['id'] 
+#                       for result in results if result['module'] == module] 
+#                         for module in set(result['module'] for result in results) }
+# print(res_dict)
+
     
         
 
