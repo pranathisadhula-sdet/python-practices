@@ -521,8 +521,8 @@ module_set =  {result['module'] for result in results}
 print(module_set)
 for each_module in module_set:
     for each_res in results:
-        each_res['module'] == each_module:
-            res_dict2.update(module : each_res['id'])
+        if each_res['module'] == each_module:
+            res_dict2.update(each_module : each_res['id'])
             
 
 # res_dict = {module : [result['id'] 
