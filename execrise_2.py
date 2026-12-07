@@ -507,36 +507,184 @@ results = [
 {"id": "TC05", "module": "checkout", "status": "skip", "time": 0.0},
 {"id": "TC06", "module": "checkout", "status": "pass", "time": 2.2},
 ]
-# res_dict1 = {}
-# for module in set(result['module'] for result in results):
-#         for result in results:
-#             if result['module'] == module:
-#                 res_dict1.setdefault(module, []).append(result['id'])
+# # res_dict1 = {}
+# # for module in set(result['module'] for result in results):
+# #         for result in results:
+# #             if result['module'] == module:
+# #                 res_dict1.setdefault(module, []).append(result['id'])
     
                 
         
-# print(res_dict1)      
-res_dict2 = {}
-module_set =  {result['module'] for result in results}
-print(module_set)
-for each_module in module_set:
-    for each_res in results:
-        if each_res['module'] == each_module:
-            res_dict2.update(each_module : each_res['id'])
+# # print(res_dict1)      
+# res_dict2 = {}
+# module_set =  {result['module'] for result in results}
+# print(module_set)
+# for each_module in module_set:
+#     for each_res in results:
+#         if each_res['module'] == each_module:
+#             res_dict2.setdefault(each_module, []).append(each_res['id'])
             
+# print(res_dict2)            
 
-# res_dict = {module : [result['id'] 
-#                       for result in results if result['module'] == module] 
-#                         for module in set(result['module'] for result in results) }
-# print(res_dict)
+# # res_dict = {module : [result['id'] 
+# #                       for result in results if result['module'] == module] 
+# #                         for module in set(result['module'] for result in results) }
+# # print(res_dict)
 
     
+# print(res_dict2["search"][len(res_dict2["search"])-1])       
+
+
+
+
+"""
+18
+E X E R C I S E 1 8 · P A R T 4 · N E S T E D D A T A
+Read an AI API response
+nested data dictionaries
+Chat APIs return nested JSON, which Python reads as dictionaries and lists. From response , print the
+answer text, the finish reason and the total number of tokens (prompt plus completion).
+Then handle broken safely: print “No answer in response” when choices is empty, and use get() to
+print “Usage missing” when usage is absent. Neither case may raise an error.
+S T A R T W I T H
+response = {
+"id": "resp_101",
+"model": "aiiq-chat-v2",
+"choices": [
+{
+"index": 0,
+"message": {"role": "assistant",
+"content": "Your order ships in 2 days."},
+"finish_reason": "stop",
+}
+],
+"usage": {"prompt_tokens": 42, "completion_tokens": 9},
+}
+broken = {"id": "resp_102", "choices": []}
+E X P E C T
+answer → Your order ships in 2 days.
+finish reason → stop
+total tokens → 51
+broken → No answer in response, then Usage missing
+"""
+# response = {
+# "id": "resp_101",
+# "model": "aiiq-chat-v2",
+# "choices": [
+# {
+# "index": 0,
+# "message": {"role": "assistant",
+# "content": "Your order ships in 2 days."},
+# "finish_reason": "stop",
+# }
+# ],
+# "usage": {"prompt_tokens": 42, "completion_tokens": 9},
+# }
+# print(response)
+# broken = {"id": "resp_102", "choices": []}
+# print(broken)
+
+# anwser = response["choices"][0]["message"]["content"]
+# print("anwser ->",anwser)
+# finish_reason = response["choices"][0]["finish_reason"]
+# print("finish_reason ->", finish_reason)
+# total_tokens = response["usage"]["prompt_tokens"] + response["usage"]["completion_tokens"]
+# print("total_tokens ->", total_tokens) 
+
+
+"""
+19
+E X E R C I S E 1 9 · P A R T 4 · N E S T E D D A T A
+Score a chatbot evaluation set
+nested data enumerate string methods
+Each row holds a question, the expected answer and the bot's actual answer. A row passes when the two
+answers match after you remove surrounding spaces and ignore capitalization.
+Print the pass rate with one decimal place. Then print every failing row with its row number, counting from 1.
+S T A R T W I T H
+dataset = [
+{"question": "Return window?", "expected": "30 days",
+"actual": "30 days"},
+{"question": "Delivery fee?", "expected": "Rs 50",
+"actual": " rs 50 "},
+{"question": "COD allowed?", "expected": "Yes", "actual": "No"},
+{"question": "Support hours?", "expected": "9 am to 9 pm",
+"actual": "9 am to 6 pm"},
+]
+E X P E C T
+pass rate → Pass rate: 50.0%
+failure → 3. COD allowed? expected 'Yes' got 'No'
+failure → 4. Support hours? expected '9 am to 9 pm' got '9 am to 6 pm'
+! Row 2 must pass. If it fails, check how you clean the answers before comparing them.
+"""
+# dataset = [
+# {"question": "Return window?", "expected": "30 days",
+# "actual": "30 days"},
+# {"question": "Delivery fee?", "expected": "Rs 50",
+# "actual": " rs 50 "},
+# {"question": "COD allowed?", "expected": "Yes", "actual": "No"},
+# {"question": "Support hours?", "expected": "9 am to 9 pm",
+# "actual": "9 am to 6 pm"},
+# ]
+# dataset_size = len(dataset)   
+# print("len ->", dataset_size)
+# count = 0
+# for each_dataset in dataset:
+#     if each_dataset["expected"].strip().lower() == each_dataset["actual"].strip().lower():
+#         count = count + 1
         
+# pass_rate = float((count/dataset_size)*100)
+# print("pass_rate ->", pass_rate)
+# # each_line = [list(each_test_result.values()) for i, each_test_result in enumerate(results)]  
+# failed_row = [f"failure ->{index} {each_dataset['question']} expected {each_dataset['expected']} got {each_dataset['actual']}" 
+#               for index, each_dataset in enumerate(dataset, 1) if each_dataset["expected"].strip().lower() != each_dataset["actual"].strip().lower() ]
+# print(failed_row)
 
-    
-    
 
+"""
+20
+E X E R C I S E 2 0 · P A R T 4 · N E S T E D D A T A
+Metrics from a confusion matrix
+nested data comprehensions
+A spam filter was tested on 100 emails. The result is a 2 × 2 list of lists called a confusion matrix. Row 0
+holds emails that really are spam and row 1 holds emails that are not. Column 0 means the model predicted
+spam and column 1 means it predicted not spam.
+Read the four values with matrix[row][column] : tp = matrix[0][0] , fn = matrix[0][1] , fp =
+matrix[1][0] and tn = matrix[1][1] . Print the total, the accuracy (tp + tn) / total , the precision tp
+/ (tp + fp) and the recall tp / (tp + fn) , each rounded to two decimal places. Finally, print column 0
+with a list comprehension.
+S T A R T W I T H
+matrix = [[50, 10],
+[5, 35]]
+E X P E C T
+total → 100
+accuracy → 0.85
+precision → 0.91
+recall → 0.83
+column 0 → [50, 5]
+"""
+# matrix = [[50, 10],
+#           [5, 35]]
 
+# # totl = 0
+# # for row in matrix :
+# #     for ele in row:
+# #         totl += ele
+# #print(totl) 
+# # total = sum(tp, fn, fp, tn ) --> this doesnt work
+# total = sum(element for row in matrix for element in row)
+# print("total -> ", total)
+
+# values = [element for row in matrix for element in row]
+# # unpacking all values 
+# tp, fn, fp, tn = values
+# accuracy = round((tp+tn)/total, 2)
+# precision = round(tp / (tp+fp), 2)
+# recall = round(tp / (tp+fn), 2)
+# print("accuracy ->", accuracy)
+# print("precision ->", precision)
+# print("recall ->", recall)
+# column = [row[0] for row in matrix ]
+# print(column)
 
 
 
